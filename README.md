@@ -1,72 +1,52 @@
-# newsletter-intel — a source-attributed knowledge engine
+# newsletter-intel
 
-Turns the newsletters you subscribe to but never read into updatable, cited knowledge you pull while working, instead of an unread inbox. Two jobs: **ingest** (turn a newsletter into cited notes filed in the right place) and **retrieve** across sources ("pull up the mobile-marketing stack," "what does [source] say about launch timing").
+Turns the newsletters I subscribe to (and never get round to reading) into cited notes I can pull up while I'm working. It reads about 40 newsletters, keeps the durable 10% of each issue with its source attached, and files it where I'll need it: game discovery, B2B growth, product growth, social & creators, video hooks, product marketing.
 
-The output is knowledge, never a reading queue.
+I built it in June 2026 because my inbox had become a guilt pile of good thinking I never used. Now when I'm writing a growth plan I ask "what does the growth stack say about activation" and get back named, dated, attributed answers instead of an unread folder.
 
----
-
-## How it is shaped
-
-A hub and spokes. The hub owns ingestion, the source ledger, and cross-domain retrieval. Knowledge lands either in a per-domain spoke (one lightweight retrieval skill per domain) or in a dedicated, clearly-labeled file inside an existing knowledge base. Auto-ingested content is always quarantined from hand-curated knowledge: fully cited, reversible, never silently mixed in.
+The part I'd point anyone to is how it handles disagreement. Newsletters are one operator's opinion, often stale, sometimes wrong for your context, so nothing goes in as fact.
 
 ---
 
-## The source ledger comes first
+## How it works
 
-A routing and provenance map. For each newsletter it records who sends it, which domains it covers, when it applies and when it does not, and which skill its knowledge feeds. It is read before any ingest or retrieve. An unknown sender is never guessed at, it is queued for the owner to place.
+**A dedicated inbox.** Newsletters go to their own address, never my personal or work mail. A daily sweep reads it.
 
----
+**A source ledger, read before anything else.** One row per newsletter: who sends it, which topics it covers, when it applies and when it doesn't, and where its notes go. A sender it doesn't know gets queued for me to place, never guessed at.
 
-## Newsletters are claims, not truth
+**Hub & spokes.** The hub handles intake, the ledger and questions that cross topics. Each topic has its own small knowledge file that answers directly. Auto-filed notes are kept apart from the knowledge I curated by hand, so nothing gets quietly mixed in.
 
-The load-bearing rule. A newsletter is one operator's opinion, often context-specific, sometimes already stale. It is never ingested as fact.
-
-→ On ingest, every new note is cross-checked against existing trusted knowledge and the other sources. If it clashes, it is still captured (it is a real data point), but marked contested, with a line naming the other side, and logged in a conflicts file.
-→ On retrieval, before anything is written, the conflicts file is checked. A contested, unresolved note is flagged as contested, both sides named, never presented as settled.
-→ The owner is the arbiter. Their verdict is recorded with a date and not re-litigated.
-→ No crying wolf. A real conflict is two claims that cannot both be true about the same question, not a surface word match across different subjects.
-
----
-
-## Synthesis rules (where the usefulness lives)
-
-→ Durable, not news. Keep frameworks, tactics, data, and examples that stay useful for months. Drop this-week ephemera.
-→ Faithful extraction, never invention. Synthesis is compression, not embellishment. A claim stays attributed to its source, a hedge stays a hedge. If you cannot trace it to the issue in front of you, it does not get written. Provenance is the product.
-→ Concrete over abstract. Keep the real numbers, named methods, exact thresholds.
-→ Carry scope. Every note records where it applies and where it breaks, so it is never misapplied.
-→ Cite every note.
-
-### Note format
+**Every note carries its scope.**
 
 ```
-## [insight title, not the email subject]
-Source: [newsletter] — [author] · [date] · [url]
-Domains: [domain-a], [domain-b]
+## [what the insight is, not the email subject]
+Source: [newsletter], [author], [date], [link]
+Topics: [topic-a], [topic-b]
 Applies to: [where it holds]
-Does not apply to: [where it breaks]
+Doesn't apply to: [where it breaks]
 Status: confirmed | contested | resolved
-Conflicts with: [the other claim] (only when contested)
 
-[2 to 8 lines of durable, concrete, attributed knowledge]
+[2 to 8 lines of durable, concrete knowledge, attributed]
 
-Pull this when: [the work moment you would reach for it]
+Pull this when: [the moment I'd reach for it]
 ```
 
-Newest notes on top, so the freshest thinking is found first.
+---
+
+## When two newsletters disagree
+
+Every new note is checked against what's already there. If it clashes, it still goes in (it's a real data point), but marked contested with the other claim named next to it. Anything contested and unresolved gets shown that way when I ask, with both sides, never as settled. I'm the one who decides, my call is dated and it isn't re-argued later.
+
+The bar for a conflict is two claims that can't both be true about the same question. A word match across different subjects doesn't count, so it doesn't cry wolf.
 
 ---
 
-## Retrieval
+## What it keeps
 
-By single source or domain, the spoke skill answers directly. For a cross-domain stack ("pull up the [X] stack"), a domain map loads every file carrying that domain across all skills and answers with attribution. Always "per [source] ([date])," never "studies show." If two sources conflict, both are named, with a call on which is better grounded.
+Frameworks, tactics, real numbers, named methods and exact thresholds, the things that stay useful for months. It drops this week's news. Extraction stays faithful: a claim stays attributed, a hedge stays a hedge, and anything it can't trace to the issue in front of it doesn't get written.
 
 ---
 
-## What it is not
+## What's not here
 
-→ Not a summarizer that keeps the whole newsletter. It keeps the durable ten percent, cited, and discards the rest.
-→ Not a place to upgrade a claim to a fact.
-→ Not a reading queue, and not a second inbox.
-
-The product is trustworthy, cited knowledge at the moment of work.
+The notes themselves, which are other people's work. What's here is the shape, so you can point it at your own subscriptions.
